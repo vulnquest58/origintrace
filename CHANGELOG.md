@@ -6,6 +6,8 @@ All notable changes to origintrace are documented here.
 
 ### Added
 
+- Troubleshooting guide in `docs/TROUBLESHOOTING.md` covering DNS failures, corporate
+  proxies, CDN classifications, and diagnostic commands (#6).
 - GitHub Actions CI for Python 3.9 through 3.13 and wheel packaging.
 - Contributor guide, code of conduct, security policy, issue forms, pull request
   template, Dependabot configuration, and a community launch kit.

@@ -409,7 +409,7 @@ origintrace/
 ├── data/          shipped datasets
 └── rules/         25 YAML rules
 tests/             156 offline tests
-docs/              architecture, evidence model, and launch kit
+docs/              architecture, evidence model, troubleshooting guide, and launch kit
 ```
 
 ---
@@ -435,6 +435,7 @@ researchers, OSINT practitioners, technical writers, dataset curators, and
 independent testers.
 
 - Start with the [contributor welcome issue](https://github.com/vulnquest58/origintrace/issues/3).
+- Read the [Troubleshooting Guide](docs/TROUBLESHOOTING.md) for DNS resolution, proxy setup, and operational diagnostics.
 - Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, source rules, dataset
   provenance, evidence-weight changes, and pull request expectations.
 - Follow the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
