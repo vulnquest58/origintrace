@@ -145,6 +145,49 @@ def test_failed_baseline_becomes_a_warning_not_a_crash(monkeypatch):
     assert any("baseline" in warning for warning in context.warnings)
 
 
+def test_pipeline_reports_hints_source_count_in_progress(monkeypatch):
+    """With --hints and --extended, discovery progress counts the hint source."""
+    context = make_context()
+    monkeypatch.setattr(pipeline.probe, "baseline",
+                        lambda *a, **k: make_response())
+    monkeypatch.setattr(pipeline.discovery, "discover", lambda *a, **k: {})
+
+    emitted: list[tuple[str, str]] = []
+    options = pipeline.Options(
+        extended=True,
+        use_hints=True,
+        favicon=False,
+        progress=lambda stage, msg: emitted.append((stage, msg)),
+    )
+
+    pipeline.run(context, options)
+
+    discovery_messages = [msg for stage, msg in emitted if stage == "discovery"]
+    assert discovery_messages, "expected discovery progress line"
+
+    from origintrace import discover as _discovery
+    planned_with_hints = (
+        len(_discovery.DEFAULT_SOURCES)
+        + len(_discovery.extended_sources(context.baseline_headers))
+        + 1
+    )
+    assert any(f"{planned_with_hints} sources" in msg for msg in discovery_messages)
+
+    # Without hints or extra subdomains, the reported count must be one fewer.
+    emitted_no_hints: list[tuple[str, str]] = []
+    options_no_hints = pipeline.Options(
+        extended=True,
+        use_hints=False,
+        subdomains=[],
+        favicon=False,
+        progress=lambda stage, msg: emitted_no_hints.append((stage, msg)),
+    )
+    pipeline.run(make_context(), options_no_hints)
+    no_hints_messages = [msg for stage, msg in emitted_no_hints if stage == "discovery"]
+    assert any(f"{planned_with_hints - 1} sources" in msg for msg in no_hints_messages)
+
+
+
 # â”€â”€ reporting â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 
